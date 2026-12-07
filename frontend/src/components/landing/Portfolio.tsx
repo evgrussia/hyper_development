@@ -42,14 +42,14 @@ export function Portfolio() {
           <div className="text-center mb-16">
             <div className="inline-block mb-4">
               <span className="px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-semibold border border-primary/20">
-                SaaS Идеи 2026
+                Проекты и концепты
               </span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
               Портфолио
             </h2>
             <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
-              Инновационные проекты с AI, HealthTech, FoodTech и Sharing Economy
+              Рабочие продукты и проработанные концепты: от первых документов до продакшена
             </p>
           </div>
         </Reveal>

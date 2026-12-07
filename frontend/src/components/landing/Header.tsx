@@ -58,6 +58,12 @@ export function Header() {
                 >
                   Портфолио
                 </Link>
+                <Link
+                  to="/ai-concept"
+                  className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
+                >
+                  Агентная система
+                </Link>
               </>
             ) : (
               <>
@@ -66,6 +72,12 @@ export function Header() {
                   className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
                 >
                   Услуги
+                </button>
+                <button
+                  onClick={() => scrollToSection('contours')}
+                  className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
+                >
+                  Контуры
                 </button>
                 <button
                   onClick={() => scrollToSection('portfolio')}
@@ -89,7 +101,7 @@ export function Header() {
                   to="/ai-concept"
                   className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
                 >
-                  AI-концепция
+                  Агентная система
                 </Link>
               </>
             )}
@@ -157,6 +169,13 @@ export function Header() {
                 >
                   Портфолио
                 </Link>
+                <Link
+                  to="/ai-concept"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="block w-full text-left px-4 py-2 rounded-lg text-foreground/80 hover:text-foreground hover:bg-white/5 transition-colors"
+                >
+                  Агентная система
+                </Link>
               </>
             ) : (
               <>
@@ -165,6 +184,12 @@ export function Header() {
                   className="block w-full text-left px-4 py-2 rounded-lg text-foreground/80 hover:text-foreground hover:bg-white/5 transition-colors"
                 >
                   Услуги
+                </button>
+                <button
+                  onClick={() => scrollToSection('contours')}
+                  className="block w-full text-left px-4 py-2 rounded-lg text-foreground/80 hover:text-foreground hover:bg-white/5 transition-colors"
+                >
+                  Контуры
                 </button>
                 <button
                   onClick={() => scrollToSection('portfolio')}
@@ -189,7 +214,7 @@ export function Header() {
                   onClick={() => setIsMenuOpen(false)}
                   className="block w-full text-left px-4 py-2 rounded-lg text-foreground/80 hover:text-foreground hover:bg-white/5 transition-colors"
                 >
-                  AI-концепция
+                  Агентная система
                 </Link>
               </>
             )}

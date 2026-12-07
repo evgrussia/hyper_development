@@ -1,26 +1,30 @@
-import { Clock, Layers, MessageSquare, Rocket } from 'lucide-react';
+import { Bot, Clock, LifeBuoy, Users } from 'lucide-react';
 import { ValuePropositionBackground } from '@/components/backgrounds/ValuePropositionBackground';
 
 const values = [
   {
+    icon: Users,
+    title: 'Роли без найма',
+    description:
+      'Продукт, архитектура, UX, код, тесты, ревью, безопасность и выкатка закрыты 9 агентами-экспертами и 41 навыком. Их не нужно нанимать, обучать и удерживать — и вместе с ними не увольняются знания о проекте',
+  },
+  {
+    icon: Bot,
+    title: 'Автономная система',
+    description:
+      'Любая задача проходит восемь этапов: от карточки в очереди до продакшена. На каждом шаге — 36 автоматических проверок, техспека до кода и обязательные тесты',
+  },
+  {
+    icon: LifeBuoy,
+    title: 'Три контура поддержки',
+    description:
+      'Разработка, техподдержка сотрудников и техподдержка пользователей работают 24/7 и замыкаются на одну очередь задач — без смен, отпусков и больничных',
+  },
+  {
     icon: Clock,
-    title: 'За 24 часа',
-    description: 'Полный комплект документов (Продукт, Архитектура, Бизнес, Дизайн, Маркетинг, Исследования) + промо-сайт + демо со всеми экранами',
-  },
-  {
-    icon: Layers,
-    title: 'Модульный заказ',
-    description: 'Выбирайте только нужные модули из каталога. Без лишних шагов и переплат. Гибкая комплектация под ваши задачи',
-  },
-  {
-    icon: MessageSquare,
-    title: 'Уведомления в Telegram',
-    description: 'Получайте все обновления и заказы прямо в Telegram webapp. Быстрая коммуникация без email и звонков',
-  },
-  {
-    icon: Rocket,
-    title: 'MVP за неделю',
-    description: 'MVP в эксплуатацию ~через неделю после согласования. DDD, Clean Architecture, готовность к масштабированию',
+    title: 'Первый результат за 24 часа',
+    description:
+      'Комплект документов (продукт, архитектура, бизнес, дизайн, маркетинг, исследования) и демо-прототип со всеми экранами — а не недели согласований',
   },
 ];
 
@@ -36,10 +40,11 @@ export function ValueProposition() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            Как мы работаем
+            Что вы получаете
           </h2>
           <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
-            Авторская AI-агентская система разработки. Максимум автоматизации, минимум времени
+            Вместо штата разработки — агентская система, которая ведёт продукт от идеи до
+            продакшена и не оставляет вас после релиза
           </p>
         </div>
 
@@ -66,8 +71,8 @@ export function ValueProposition() {
         {/* Additional highlight */}
         <div className="mt-12 glass-strong p-8 rounded-xl border border-primary/20 text-center">
           <p className="text-lg font-medium">
-            <span className="text-primary">SOLID</span>, <span className="text-accent">DRY</span>, <span className="text-primary">KISS</span> —
-            чистая архитектура, готовая к росту и изменениям
+            Вы ставите задачи и принимаете решения —{' '}
+            <span className="text-primary">остальное делает система</span>
           </p>
         </div>
       </div>

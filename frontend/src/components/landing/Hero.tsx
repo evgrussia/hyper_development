@@ -1,4 +1,5 @@
 import { ArrowRight, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Button } from '@/app/components/ui/button';
 import { Reveal } from '@/components/common/Reveal';
 import { AnimatedCounter } from '@/components/common/AnimatedCounter';
@@ -26,7 +27,7 @@ export function Hero() {
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-primary/20">
               <Sparkles className="w-4 h-4 text-primary" />
               <span className="text-sm font-medium text-foreground/90">
-                AI-агентская разработка 2026
+                ИИ и агентские системы для бизнеса
               </span>
             </div>
           </Reveal>
@@ -34,9 +35,9 @@ export function Hero() {
           {/* Main Headline */}
           <Reveal delay={0.2}>
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight">
-              Разработка web-приложений{' '}
+              Разработка будущего —{' '}
               <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
-                под ключ
+                без большой команды
               </span>
             </h1>
           </Reveal>
@@ -44,9 +45,11 @@ export function Hero() {
           {/* Subheadline */}
           <Reveal delay={0.3}>
             <p className="text-lg sm:text-xl lg:text-2xl text-foreground/70 max-w-3xl mx-auto leading-relaxed">
-              За 24 часа — комплект документов, промо-сайт и демо.
+              Продукт, архитектуру, дизайн, код, тесты, выкатку и техподдержку ведёт
+              агентская система на базе ИИ.
               <br />
-              MVP в эксплуатацию через неделю. Модульный заказ с уведомлениями в Telegram.
+              Вам не нужно создавать и содержать собственную команду разработки — вы
+              ставите задачи и принимаете решения.
             </p>
           </Reveal>
 
@@ -55,15 +58,15 @@ export function Hero() {
             <div className="flex flex-wrap justify-center gap-4 text-sm sm:text-base text-foreground/60">
               <div className="flex items-center gap-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
-                <span>DDD, Clean Architecture</span>
+                <span>9 агентов-экспертов</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
-                <span>Telegram webapp</span>
+                <span>41 навык</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
-                <span>20 лет опыта</span>
+                <span>Поддержка 24/7</span>
               </div>
             </div>
           </Reveal>
@@ -79,14 +82,15 @@ export function Hero() {
                 Заказать проект
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <Button
-                onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
-                size="lg"
-                variant="outline"
-                className="border-border/50 hover:bg-white/5 text-base sm:text-lg px-8 py-6"
-              >
-                Узнать больше
-              </Button>
+              <Link to="/ai-concept">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="border-border/50 hover:bg-white/5 text-base sm:text-lg px-8 py-6"
+                >
+                  Как это устроено
+                </Button>
+              </Link>
             </div>
           </Reveal>
 
@@ -102,6 +106,13 @@ export function Hero() {
               <div className="w-px bg-border"></div>
               <div>
                 <div className="text-3xl sm:text-4xl font-bold text-foreground">
+                  <AnimatedCounter to={9} />
+                </div>
+                <div className="text-sm text-foreground/60 mt-1">агентов-экспертов</div>
+              </div>
+              <div className="w-px bg-border"></div>
+              <div>
+                <div className="text-3xl sm:text-4xl font-bold text-foreground">
                   <AnimatedCounter to={24} suffix="ч" />
                 </div>
                 <div className="text-sm text-foreground/60 mt-1">документы + демо</div>
@@ -109,9 +120,9 @@ export function Hero() {
               <div className="w-px bg-border"></div>
               <div>
                 <div className="text-3xl sm:text-4xl font-bold text-foreground">
-                  <AnimatedCounter to={7} suffix=" дней" />
+                  <AnimatedCounter to={24} suffix="/7" />
                 </div>
-                <div className="text-sm text-foreground/60 mt-1">MVP в эксплуатацию</div>
+                <div className="text-sm text-foreground/60 mt-1">автономная поддержка</div>
               </div>
             </div>
           </Reveal>

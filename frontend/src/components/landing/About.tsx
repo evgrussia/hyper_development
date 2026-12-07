@@ -1,4 +1,4 @@
-import { Award, Briefcase, GraduationCap, Star } from 'lucide-react';
+import { Award, Briefcase, Cpu, GraduationCap, Star } from 'lucide-react';
 import { Button } from '@/app/components/ui/button';
 import { motion } from 'motion/react';
 import { Reveal } from '@/components/common/Reveal';
@@ -31,7 +31,8 @@ export function About() {
               О разработчике
             </h2>
             <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
-              20 лет опыта в создании современных веб-приложений
+              20 лет опыта в создании современных веб-приложений и авторская агентная
+              система, которая ведёт разработку и поддержку
             </p>
           </div>
         </Reveal>
@@ -149,6 +150,21 @@ export function About() {
                     <h4 className="font-semibold mb-1">Сертификация Яндекс</h4>
                     <p className="text-foreground/70 text-sm">
                       Архитектор программного обеспечения (2026)
+                    </p>
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  className="flex items-start gap-4 p-4 rounded-xl glass hover:glass-strong transition-all duration-300 group"
+                  whileHover={prefersReducedMotion ? {} : { x: 4 }}
+                >
+                  <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-accent/20 flex items-center justify-center group-hover:bg-accent/30 transition-colors">
+                    <Cpu className="w-5 h-5 text-accent" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold mb-1">Авторская агентная система</h4>
+                    <p className="text-foreground/70 text-sm">
+                      9 агентов-экспертов, 41 навык, диспетчер задач и бот поддержки
                     </p>
                   </div>
                 </motion.div>

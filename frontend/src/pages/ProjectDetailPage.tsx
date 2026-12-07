@@ -10,6 +10,7 @@ import { ProjectScreenshots } from '@/components/portfolio/ProjectScreenshots';
 import { ProjectTechStack } from '@/components/portfolio/ProjectTechStack';
 import { ProjectFeatures } from '@/components/portfolio/ProjectFeatures';
 import { ProjectLinks } from '@/components/portfolio/ProjectLinks';
+import { ProjectMethod } from '@/components/portfolio/ProjectMethod';
 import { InvestorCTA } from '@/components/portfolio/InvestorCTA';
 import { ProjectDetailBackground } from '@/components/backgrounds/ProjectDetailBackground';
 import { getProjectBySlug } from '@/data/projects';
@@ -49,6 +50,7 @@ export default function ProjectDetailPage() {
         <ProjectTechStack techStack={detail.techStack} />
         <ProjectScreenshots screenshots={detail.screenshots} title={detail.title} />
         <ProjectLinks project={detail} />
+        <ProjectMethod />
         <InvestorCTA slug={detail.slug} projectTitle={detail.title} />
       </main>
       <Footer />

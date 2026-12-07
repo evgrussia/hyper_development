@@ -31,79 +31,87 @@ const DataContext = createContext<DataContextType | undefined>(undefined);
 const initialServices: Service[] = [
   {
     id: '1',
-    title: 'Проработка идеи и документация',
-    description: 'Полный комплект документов: Продукт, Архитектура, Бизнес, Дизайн, Маркетинг, Исследования',
+    title: 'Первый шаг за 24 часа',
+    description: 'Комплект документов (продукт, архитектура, бизнес, дизайн, маркетинг, исследования) и демо-прототип со всеми экранами',
     order: 1,
     isActive: true,
   },
   {
     id: '2',
-    title: 'За 24 часа',
-    description: 'Комплект документов + промо-сайт + демо со всеми экранами за 24 часа',
+    title: 'Разработка под ключ',
+    description: 'От идеи до продакшена: восемь этапов на каждую задачу, техспека до кода, обязательные тесты и 36 автоматических проверок',
     order: 2,
     isActive: true,
   },
   {
     id: '3',
-    title: 'Разработка под ключ',
-    description: 'От идеи до MVP и продакшен. Полный цикл разработки',
+    title: 'MVP и грантовое сопровождение',
+    description: 'MVP в эксплуатацию и документация под грант. Срок фиксируется этапами задачи, а не обещаниями',
     order: 3,
     isActive: true,
   },
   {
     id: '4',
-    title: 'MVP и грантовое сопровождение',
-    description: 'MVP-разработка с подготовкой документации для грантов',
+    title: 'Техподдержка 24/7',
+    description: 'Бот отвечает сотрудникам и пользователям по реальному состоянию системы. Обращение уходит в очередь задач и проходит те же восемь этапов',
     order: 4,
     isActive: true,
   },
   {
     id: '5',
-    title: 'Рефакторинг и миграция',
-    description: 'Обновление стека, интеграции, переход с монолита на микросервисы',
+    title: 'Автономное сопровождение',
+    description: 'Самодиагностика, диспетчер задач и автооткат: система сама находит отказы, чинит их и сообщает пользователю, что исправлено',
     order: 5,
     isActive: true,
   },
   {
     id: '6',
-    title: 'Telegram webapp и масштабирование',
-    description: 'Подготовка к нагрузке: облако, Helm, Kong, Kafka, Istio, CI/CD',
+    title: 'Рефакторинг и миграция',
+    description: 'Обновление стека, интеграции, переход с монолита на микросервисы — без остановки работы продукта',
     order: 6,
     isActive: true,
   },
   {
     id: '7',
-    title: 'Финтех и распределённые системы',
-    description: 'Сложные распределённые системы с Saga, CQRS',
+    title: 'Масштабирование и сложные системы',
+    description: 'Подготовка к нагрузке: облако, Kubernetes (Helm), Kong, Kafka, Istio, CI/CD. Финтех, Saga, CQRS, Event Sourcing',
     order: 7,
     isActive: true,
   },
 ];
 
 const initialOrderModules: OrderModule[] = [
-  { id: '1', name: 'Документация', order: 1, isActive: true },
-  { id: '2', name: 'Дизайн', order: 2, isActive: true },
-  { id: '3', name: 'MVP разработка', order: 3, isActive: true },
-  { id: '4', name: 'Поддержка', order: 4, isActive: true },
-  { id: '5', name: 'Рефакторинг', order: 5, isActive: true },
-  { id: '6', name: 'Грантовое сопровождение', order: 6, isActive: true },
+  { id: '1', name: 'Документы и демо за 24 часа', order: 1, isActive: true },
+  { id: '2', name: 'Разработка под ключ', order: 2, isActive: true },
+  { id: '3', name: 'MVP и грантовое сопровождение', order: 3, isActive: true },
+  { id: '4', name: 'Техподдержка 24/7', order: 4, isActive: true },
+  { id: '5', name: 'Автономное сопровождение', order: 5, isActive: true },
+  { id: '6', name: 'Рефакторинг и миграция', order: 6, isActive: true },
 ];
 
 const initialLandingSections: LandingSection[] = [
   { key: 'hero', name: 'Герой', isActive: true, order: 1 },
-  { key: 'value', name: 'Ценность', isActive: true, order: 2 },
-  { key: 'ai_concept', name: 'AI-концепция', isActive: true, order: 3 },
-  { key: 'services', name: 'Услуги', isActive: true, order: 4 },
-  { key: 'portfolio', name: 'Портфолио', isActive: true, order: 5 },
-  { key: 'about', name: 'О разработчике', isActive: true, order: 6 },
-  { key: 'personas', name: 'Для кого', isActive: true, order: 7 },
-  { key: 'tech', name: 'Стек', isActive: true, order: 8 },
-  { key: 'order', name: 'Форма заказа', isActive: true, order: 9 },
+  { key: 'value', name: 'Что вы получаете', isActive: true, order: 2 },
+  { key: 'contours', name: 'Три контура', isActive: true, order: 3 },
+  { key: 'ai_concept', name: 'Автономия после релиза', isActive: true, order: 4 },
+  { key: 'services', name: 'Услуги', isActive: true, order: 5 },
+  { key: 'portfolio', name: 'Портфолио', isActive: true, order: 6 },
+  { key: 'about', name: 'О разработчике', isActive: true, order: 7 },
+  { key: 'personas', name: 'Для кого', isActive: true, order: 8 },
+  { key: 'tech', name: 'Стек', isActive: true, order: 9 },
+  { key: 'order', name: 'Форма заказа', isActive: true, order: 10 },
 ];
 
+// Версия структуры данных в localStorage. При смене версии услуги, модули заявки и
+// список секций сбрасываются к актуальным значениям (портфолио и заказы не трогаем).
+const DATA_VERSION_KEY = 'dataVersion';
+const DATA_VERSION = '2';
+
 export function DataProvider({ children }: { children: ReactNode }) {
+  const isDataOutdated = localStorage.getItem(DATA_VERSION_KEY) !== DATA_VERSION;
+
   const [services, setServices] = useState<Service[]>(() => {
-    const saved = localStorage.getItem('services');
+    const saved = isDataOutdated ? null : localStorage.getItem('services');
     return saved ? JSON.parse(saved) : initialServices;
   });
 
@@ -129,7 +137,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   });
 
   const [orderModules, setOrderModules] = useState<OrderModule[]>(() => {
-    const saved = localStorage.getItem('orderModules');
+    const saved = isDataOutdated ? null : localStorage.getItem('orderModules');
     return saved ? JSON.parse(saved) : initialOrderModules;
   });
 
@@ -139,16 +147,16 @@ export function DataProvider({ children }: { children: ReactNode }) {
   });
 
   const [landingSections, setLandingSections] = useState<LandingSection[]>(() => {
-    const saved = localStorage.getItem('landingSections');
-    const parsed = saved ? JSON.parse(saved) : initialLandingSections;
-    const hasAIConcept = parsed.some((s: LandingSection) => s.key === 'ai_concept');
-    if (!hasAIConcept) {
-      const aiConcept = initialLandingSections.find(s => s.key === 'ai_concept');
-      if (aiConcept) {
-        return [...parsed, aiConcept].sort((a, b) => a.order - b.order);
-      }
-    }
-    return parsed;
+    const saved = isDataOutdated ? null : localStorage.getItem('landingSections');
+    if (!saved) return initialLandingSections;
+    const parsed: LandingSection[] = JSON.parse(saved);
+    // Досыпаем секции, которых ещё нет в сохранённом списке
+    const missing = initialLandingSections.filter(
+      s => !parsed.some(p => p.key === s.key)
+    );
+    return missing.length > 0
+      ? [...parsed, ...missing].sort((a, b) => a.order - b.order)
+      : parsed;
   });
 
   // Debounce values for localStorage
@@ -178,6 +186,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     localStorage.setItem('landingSections', JSON.stringify(debouncedLandingSections));
   }, [debouncedLandingSections]);
+
+  useEffect(() => {
+    localStorage.setItem(DATA_VERSION_KEY, DATA_VERSION);
+  }, []);
 
   // Memoized callbacks
   const addService = useCallback((service: Omit<Service, 'id'>) => {

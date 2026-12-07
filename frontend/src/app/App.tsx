@@ -11,6 +11,7 @@ import { ScrollToTop } from '@/components/common/ScrollToTop';
 import { Header } from '@/components/landing/Header';
 import { Hero } from '@/components/landing/Hero';
 import { ValueProposition } from '@/components/landing/ValueProposition';
+import { Contours } from '@/components/landing/Contours';
 import { AIConceptModule } from '@/components/landing/AIConceptModule';
 import { Services } from '@/components/landing/Services';
 import { Portfolio } from '@/components/landing/Portfolio';
@@ -42,6 +43,7 @@ function MainLandingContent() {
   const { landingSections } = useData();
   const location = useLocation();
   const showAIConcept = landingSections.some(s => s.key === 'ai_concept' && s.isActive);
+  const showContours = landingSections.some(s => s.key === 'contours' && s.isActive);
 
   // Прокрутка к якорю при переходе с /ai-concept на /#section
   useEffect(() => {
@@ -59,6 +61,7 @@ function MainLandingContent() {
       <main>
         <Hero />
         <ValueProposition />
+        {showContours && <Contours />}
         {showAIConcept && <AIConceptModule />}
         <Services />
         <Portfolio />

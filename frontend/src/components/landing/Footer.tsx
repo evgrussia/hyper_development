@@ -11,6 +11,7 @@ export function Footer() {
 
   const navLinks = [
     { id: 'services', label: 'Услуги' },
+    { id: 'contours', label: 'Контуры' },
     { id: 'portfolio', label: 'Портфолио' },
     { id: 'about', label: 'О разработчике' },
     { id: 'order', label: 'Заказать' },
@@ -32,7 +33,8 @@ export function Footer() {
               Hyper-Development
             </div>
             <p className="text-sm text-foreground/60">
-              Разработка web-приложений под ключ
+              Разработка будущего на базе ИИ и агентских систем — без необходимости
+              содержать собственную команду разработки
             </p>
           </div>
 
@@ -69,6 +71,12 @@ export function Footer() {
                   </button>
                 ))
               )}
+              <Link
+                to="/ai-concept"
+                className="block text-sm text-foreground/70 hover:text-primary transition-colors"
+              >
+                Агентная система
+              </Link>
             </div>
           </div>
 

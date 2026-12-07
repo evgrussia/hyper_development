@@ -1,5 +1,5 @@
 import { useData } from '@/contexts/DataContext';
-import { FileText, Zap, Code2, Award, RefreshCw, Cloud, DollarSign } from 'lucide-react';
+import { FileText, Code2, Award, Headphones, RefreshCw, Wrench, Server } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Reveal } from '@/components/common/Reveal';
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery';
@@ -7,12 +7,12 @@ import { ServicesBackground } from '@/components/backgrounds/ServicesBackground'
 
 const iconMap: Record<number, any> = {
   1: FileText,
-  2: Zap,
-  3: Code2,
-  4: Award,
+  2: Code2,
+  3: Award,
+  4: Headphones,
   5: RefreshCw,
-  6: Cloud,
-  7: DollarSign,
+  6: Wrench,
+  7: Server,
 };
 
 export function Services() {
@@ -37,7 +37,7 @@ export function Services() {
               Услуги
             </h2>
             <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
-              Полный спектр разработки — от идеи до продакшена
+              От первого шага до автономного сопровождения — без найма команды
             </p>
           </div>
         </Reveal>
