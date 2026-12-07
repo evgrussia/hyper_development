@@ -1,18 +1,28 @@
 # Hyper-Development Agency Site — production
-# Домен: hyper-development.ru | Порт на VPS: 8085 (frontend), 8086 (order-api)
+# Домены: hyper-development.ru (сайт), api.hyper-development.ru (order-api)
 # Деплой: git pull && docker compose build && docker compose up -d
-# Env для order-api на VPS: TELEGRAM_BOT_TOKEN (обязательно), TELEGRAM_CHAT_ID (опционально)
+#
+# Порты публикуются ТОЛЬКО на петлю: наружу смотрит хостовый nginx
+# (deploy/nginx-hyper-development.ru.conf). Прямой доступ к контейнерам
+# из интернета не нужен и опасен — order-api на 8086 принимает заявки
+# без ограничения по origin.
+#
+# Env для order-api на VPS: TELEGRAM_BOT_TOKEN (обязательно),
+# TELEGRAM_CHAT_ID (опционально, по умолчанию 219800788).
+# Значения берутся из .env в корне репозитория (файл НЕ в git).
 
 services:
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        VITE_ORDER_API_URL: ${VITE_ORDER_API_URL:-https://api.hyper-development.ru/send-order}
     image: hyper_development-frontend
     container_name: hyper_development-frontend
     restart: unless-stopped
     ports:
-      - "8085:80"
+      - "127.0.0.1:8085:80"
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:80/health"]
       interval: 30s
@@ -28,7 +38,13 @@ services:
     container_name: hyper_development-order-api
     restart: unless-stopped
     ports:
-      - "8086:3000"
+      - "127.0.0.1:8086:3000"
     environment:
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
       - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-219800788}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

@@ -38,6 +38,11 @@ function buildMessage(p, moduleNames) {
   return lines.join('\n');
 }
 
+// Health-check: используется healthcheck контейнера и ручной проверкой на VPS.
+app.get('/health', (_req, res) => {
+  res.status(200).json({ ok: true });
+});
+
 app.options('/send-order', (_req, res) => {
   res.status(204).end();
 });
