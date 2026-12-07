@@ -17,16 +17,16 @@ export function AIConceptModule() {
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-primary/20 mb-4">
                 <Sparkles className="w-4 h-4 text-primary" />
                 <span className="text-sm font-medium text-foreground/90">
-                  Автономные системы
+                  ИИ и агентские системы
                 </span>
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3">
-                Системы, которые сами себя поддерживают и дорабатываются
+                Разработка будущего — без большой команды
               </h2>
               <p className="text-foreground/70 text-lg max-w-xl">
-                От требований владельца до автономной системы: восемь этапов разработки,
-                три контура поддержки — для сотрудников и пользователей, и замкнутый цикл
-                после релиза.
+                Продукт, архитектуру, код, тесты, выкатку и техподдержку ведёт агентская
+                система на базе ИИ. Вам не нужно создавать и содержать собственную команду
+                разработки.
               </p>
             </div>
             <div className="flex-shrink-0">

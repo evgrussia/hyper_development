@@ -240,6 +240,44 @@ const principles = [
   'Всё живёт на одном сервере — без кластера и без отдельной команды поддержки',
 ];
 
+// ── Роли: команда против агентной системы ──
+const teamRoles = [
+  { role: 'Продукт и требования', system: 'агент продукта' },
+  { role: 'Архитектура', system: 'агент архитектуры' },
+  { role: 'UX и дизайн', system: 'агент дизайна' },
+  { role: 'Код', system: 'агент разработки' },
+  { role: 'Тесты', system: 'агент тестирования' },
+  { role: 'Ревью кода', system: 'агент ревью' },
+  { role: 'Безопасность', system: 'агент безопасности' },
+  { role: 'Выкатка и инфраструктура', system: 'агент выкатки' },
+  { role: 'Разбор отказов', system: 'агент отладки' },
+  { role: 'Техподдержка 24/7', system: 'бот поддержки' },
+  { role: 'Координация задач', system: 'диспетчер' },
+];
+
+const teamShifts = [
+  {
+    icon: Clock,
+    title: 'Скорость',
+    text: 'Первый результат — за 24 часа, а не через недели согласований между людьми.',
+  },
+  {
+    icon: Layers,
+    title: 'Масштаб',
+    text: 'Объём задач растёт без найма: новая роль не требует нового человека.',
+  },
+  {
+    icon: Database,
+    title: 'Знания',
+    text: 'Опыт не увольняется вместе с сотрудником — всё остаётся в проекте.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Поддержка',
+    text: '24/7 без смен, отпусков и больничных: бот и самодиагностика.',
+  },
+];
+
 export function AgentSystemLanding() {
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -260,23 +298,23 @@ export function AgentSystemLanding() {
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-primary/20 mb-6">
                 <Bot className="w-4 h-4 text-primary" />
                 <span className="text-sm font-medium text-foreground/90">
-                  Авторская агентская система
+                  ИИ и агентские системы для бизнеса
                 </span>
               </div>
             </Reveal>
             <Reveal delay={0.2}>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-                От требований владельца — к системе, которая{' '}
+                Разработка будущего —{' '}
                 <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
-                  сама себя поддерживает
+                  без большой команды
                 </span>
               </h1>
             </Reveal>
             <Reveal delay={0.3}>
               <p className="text-lg sm:text-xl text-foreground/70 max-w-3xl mx-auto leading-relaxed mb-10">
-                Я не сдаю проект и не ухожу. Вы получаете автономную систему: она сама
-                следит за собой, сама чинит поломки и дорабатывается по запросам
-                стейкхолдеров — в трёх контурах поддержки и управления.
+                Продукт, архитектуру, дизайн, код, тесты, выкатку и техподдержку ведёт
+                агентская система на базе ИИ. Вам не нужно создавать и содержать
+                собственную команду разработки — вы ставите задачи и принимаете решения.
               </p>
             </Reveal>
             <Reveal delay={0.4}>
@@ -303,6 +341,55 @@ export function AgentSystemLanding() {
           </div>
         </section>
 
+        {/* Без большой команды */}
+        <section id="team" className="relative py-20 lg:py-28 px-4 overflow-hidden">
+          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent to-background" />
+          <div className="container mx-auto max-w-5xl">
+            <Reveal>
+              <div className="text-center mb-16">
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                  Роли, которые раньше требовали команды
+                </h2>
+                <p className="text-lg text-foreground/70 max-w-3xl mx-auto">
+                  Девять агентов-экспертов, 41 навык и бот поддержки закрывают те же роли,
+                  что и штат разработки. Их не нужно нанимать, обучать и удерживать — и
+                  вместе с ними не увольняются знания о вашем проекте.
+                </p>
+              </div>
+            </Reveal>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+              {teamRoles.map((item, index) => (
+                <Reveal key={item.role} delay={index * 0.03}>
+                  <div className="glass p-5 rounded-xl border border-border/50 flex items-center justify-between gap-4">
+                    <span className="text-foreground/90 text-sm sm:text-base">
+                      {item.role}
+                    </span>
+                    <span className="text-accent text-sm font-medium text-right flex-shrink-0">
+                      {item.system}
+                    </span>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {teamShifts.map((item, index) => {
+                const Icon = item.icon;
+                return (
+                  <Reveal key={item.title} delay={index * 0.08}>
+                    <div className="glass-strong p-6 rounded-xl border border-primary/20 h-full">
+                      <Icon className="w-6 h-6 text-primary mb-3" />
+                      <h3 className="text-base font-semibold mb-2">{item.title}</h3>
+                      <p className="text-foreground/70 text-sm leading-relaxed">
+                        {item.text}
+                      </p>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
         {/* Восемь этапов */}
         <section id="stages" className="relative py-20 lg:py-28 px-4 overflow-hidden">
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent to-background" />
@@ -314,8 +401,8 @@ export function AgentSystemLanding() {
                 </h2>
                 <p className="text-lg text-foreground/70 max-w-3xl mx-auto">
                   Одинаково для задачи от владельца, обращения в поддержку и инцидента.
-                  Каждый этап доказывается на содержимом: техспека до кода, тесты
-                  обязательны, выкатка откатывается сама.
+                  В команде это недели согласований между людьми — здесь восемь
+                  проверяемых этапов, каждый доказывается на содержимом.
                 </p>
               </div>
             </Reveal>
@@ -355,9 +442,9 @@ export function AgentSystemLanding() {
                   Три контура поддержки и управления
                 </h2>
                 <p className="text-lg text-foreground/70 max-w-3xl mx-auto">
-                  Одна система, три аудитории. Каждый контур отвечает на свои вопросы и
-                  замыкается на одну очередь задач — поэтому ничего не теряется между
-                  отделами.
+                  Одна система, три аудитории. Техподдержка сотрудников и пользователей
+                  работает без отдельной команды — и замыкается на одну очередь задач,
+                  поэтому ничего не теряется между отделами.
                 </p>
               </div>
             </Reveal>
@@ -401,7 +488,8 @@ export function AgentSystemLanding() {
                 </h2>
                 <p className="text-lg text-foreground/70 max-w-3xl mx-auto">
                   Самодиагностика проверяет требования 24/7. Отказ или деградация — это не
-                  письмо вам, а задача, которую система берёт в работу сама.
+                  письмо вам и не вызов дежурного, а задача, которую система берёт в
+                  работу сама.
                 </p>
               </div>
             </Reveal>
