@@ -17,16 +17,16 @@ export function AIConceptModule() {
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-primary/20 mb-4">
                 <Sparkles className="w-4 h-4 text-primary" />
                 <span className="text-sm font-medium text-foreground/90">
-                  AI-концепция 2026
+                  Автономные системы
                 </span>
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3">
-                Современная AI концепция проектирования и разработки web-приложений
+                Системы, которые сами себя поддерживают и дорабатываются
               </h2>
               <p className="text-foreground/70 text-lg max-w-xl">
-                Реализую проекты с помощью агентской системы: за 24 часа — комплект
-                архитектурной и бизнес-документации от сырой идеи + полный демо-прототип
-                с финальным дизайном.
+                От требований владельца до автономной системы: восемь этапов разработки,
+                три контура поддержки — для сотрудников и пользователей, и замкнутый цикл
+                после релиза.
               </p>
             </div>
             <div className="flex-shrink-0">
@@ -35,7 +35,7 @@ export function AIConceptModule() {
                   size="lg"
                   className="w-full sm:w-auto bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-opacity text-base px-8 py-6 group"
                 >
-                  Подробнее об агентской системе
+                  Как это устроено
                   <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform inline-block" />
                 </Button>
               </Link>
