@@ -21,6 +21,7 @@ import { Reveal } from '@/components/common/Reveal';
 import { ProjectDetailBackground } from '@/components/backgrounds/ProjectDetailBackground';
 import { caseSections, getCaseBySlug } from '@/data/cases';
 import { CASE_STATUS_META } from '@/lib/caseStatus';
+import { assetUrl } from '@/lib/assets';
 
 const EXPLORERS: Record<string, string> = {
   'BNB Smart Chain': 'https://bscscan.com/address/',
@@ -81,7 +82,7 @@ function CaseGallery({ screenshots, title }: { screenshots: string[]; title: str
               >
                 <div className="aspect-video bg-foreground/5">
                   <img
-                    src={src}
+                    src={assetUrl(src)}
                     alt={`${title} — скриншот ${i + 1}`}
                     className="w-full h-full object-cover object-top"
                     loading="lazy"
@@ -113,7 +114,7 @@ function CaseGallery({ screenshots, title }: { screenshots: string[]; title: str
                 <X className="w-6 h-6" />
               </button>
               <motion.img
-                src={selected}
+                src={assetUrl(selected)}
                 alt={title}
                 className="max-w-full max-h-[85vh] rounded-xl shadow-2xl"
                 initial={{ scale: 0.9, opacity: 0 }}
@@ -166,7 +167,7 @@ export default function CaseDetailPage() {
               <div className="relative rounded-2xl overflow-hidden glass border border-border/50">
                 <div className="aspect-video lg:aspect-[21/9] relative bg-gradient-to-br from-primary/20 to-accent/20">
                   <img
-                    src={project.heroImage}
+                    src={assetUrl(project.heroImage)}
                     alt={project.title}
                     className="w-full h-full object-cover object-top"
                     loading="eager"

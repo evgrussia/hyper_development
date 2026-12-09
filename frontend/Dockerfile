@@ -28,13 +28,8 @@ COPY --from=builder /app/dist /usr/share/nginx/html
 # SPA fallback: все маршруты → index.html.
 # Без `$uri/`: в dist есть каталоги public/portfolio/<slug>/ со скриншотами,
 # и совпадение с каталогом давало 301 на слэш + 403 вместо страницы проекта.
-RUN echo 'server { \
-    listen 80; \
-    root /usr/share/nginx/html; \
-    index index.html; \
-    location / { try_files $uri /index.html; } \
-    location /health { return 200 "ok"; add_header Content-Type text/plain; } \
-  }' > /etc/nginx/conf.d/default.conf
+# Заголовки кэша: хешированные ассеты — навсегда, остальное — с проверкой актуальности.
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80
 

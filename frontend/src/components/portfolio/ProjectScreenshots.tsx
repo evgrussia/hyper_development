@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ZoomIn } from 'lucide-react';
 import { Reveal } from '@/components/common/Reveal';
+import { assetUrl } from '@/lib/assets';
 
 interface ProjectScreenshotsProps {
   screenshots: string[];
@@ -30,7 +31,7 @@ export function ProjectScreenshots({ screenshots, title }: ProjectScreenshotsPro
               >
                 <div className="aspect-video">
                   <img
-                    src={src}
+                    src={assetUrl(src)}
                     alt={`${title} — скриншот ${i + 1}`}
                     className="w-full h-full object-cover"
                     loading="lazy"
@@ -65,7 +66,7 @@ export function ProjectScreenshots({ screenshots, title }: ProjectScreenshotsPro
                 <X className="w-6 h-6" />
               </motion.button>
               <motion.img
-                src={selectedImage}
+                src={assetUrl(selectedImage)}
                 alt={title}
                 className="max-w-full max-h-[85vh] rounded-xl shadow-2xl"
                 initial={{ scale: 0.8, opacity: 0 }}

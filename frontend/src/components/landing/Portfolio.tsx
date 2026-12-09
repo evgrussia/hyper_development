@@ -7,6 +7,7 @@ import { usePrefersReducedMotion } from '@/hooks/useMediaQuery';
 import { PortfolioBackground } from '@/components/backgrounds/PortfolioBackground';
 import { caseSections, getCasesBySection } from '@/data/cases';
 import { CASE_STATUS_META, pluralizeProjects } from '@/lib/caseStatus';
+import { assetUrl } from '@/lib/assets';
 import type { ProjectCase } from '@/types';
 
 // Technology badges mapping
@@ -39,7 +40,7 @@ function CaseCard({ item, index }: { item: ProjectCase; index: number }) {
         >
           <div className="aspect-video bg-gradient-to-br from-primary/10 to-accent/10 overflow-hidden relative">
             <motion.img
-              src={item.heroImage}
+              src={assetUrl(item.heroImage)}
               alt={item.title}
               className="w-full h-full object-cover object-top"
               loading="lazy"
@@ -160,7 +161,7 @@ export function Portfolio() {
                     {item.image ? (
                       <div className="aspect-video bg-gradient-to-br from-primary/10 to-accent/10 overflow-hidden relative">
                         <motion.img
-                          src={item.image}
+                          src={assetUrl(item.image)}
                           alt={item.title}
                           className="w-full h-full object-cover"
                           whileHover={prefersReducedMotion ? {} : { scale: 1.05 }}

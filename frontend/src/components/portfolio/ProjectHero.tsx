@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { ExternalLink, Github, Sparkles } from 'lucide-react';
 import { Reveal } from '@/components/common/Reveal';
+import { assetUrl } from '@/lib/assets';
 import type { ProjectDetail } from '@/types';
 
 interface ProjectHeroProps {
@@ -16,7 +17,7 @@ export function ProjectHero({ project }: ProjectHeroProps) {
             {/* Hero Image */}
             <div className="aspect-[21/9] relative">
               <img
-                src={project.heroImage}
+                src={assetUrl(project.heroImage)}
                 alt={project.title}
                 className="w-full h-full object-cover"
                 loading="eager"
