@@ -78,6 +78,60 @@ export interface ProjectDetail {
   status: 'live' | 'mvp' | 'concept';
 }
 
+// ── Case (lightweight GitHub project) Types ──
+
+export type CaseSectionKey =
+  | 'products'
+  | 'ai'
+  | 'trading'
+  | 'blockchain'
+  | 'robotics'
+  | 'architecture'
+  | 'bots';
+
+export interface CaseSection {
+  key: CaseSectionKey;
+  title: string;
+  description: string;
+}
+
+export interface SmartContractItem {
+  name: string;
+  standard: string;
+  purpose: string;
+}
+
+export interface ContractAddress {
+  label: string;
+  address: string;
+  network: string;
+}
+
+export interface BlockchainInfo {
+  network: string;
+  toolkit: string;
+  summary: string;
+  contracts: SmartContractItem[];
+  addresses?: ContractAddress[];
+}
+
+export interface ProjectCase {
+  slug: string;
+  title: string;
+  tagline: string;
+  description: string;
+  section: CaseSectionKey;
+  year: string;
+  status: 'live' | 'mvp' | 'concept' | 'production' | 'legacy';
+  repoUrl?: string;
+  siteUrl?: string;
+  techStack: string[];
+  heroImage: string;
+  screenshots: string[];
+  features: string[];
+  blockchain?: BlockchainInfo;
+}
+
 // ── Investor Page Types ──
 
 export interface TargetAudienceItem {

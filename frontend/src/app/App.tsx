@@ -25,6 +25,7 @@ import { PageLoader } from '@/components/common/PageLoader';
 
 // Portfolio sub-pages (lazy loaded)
 const ProjectDetailPage = lazy(() => import('@/pages/ProjectDetailPage'));
+const CaseDetailPage = lazy(() => import('@/pages/CaseDetailPage'));
 const InvestorPage = lazy(() => import('@/pages/InvestorPage'));
 
 // Admin components (lazy loaded)
@@ -113,6 +114,7 @@ export default function App() {
     <Suspense fallback={<PageLoader />}>
       <Routes>
         <Route path="/ai-concept" element={<AgentSystemLanding />} />
+        <Route path="/portfolio/case/:slug" element={<CaseDetailPage />} />
         <Route path="/portfolio/:slug/investor" element={<InvestorPage />} />
         <Route path="/portfolio/:slug" element={<ProjectDetailPage />} />
         <Route path="/*" element={<MainLandingContent />} />
